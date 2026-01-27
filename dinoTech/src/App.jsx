@@ -1,11 +1,13 @@
 // App.jsx
+import { BrowserRouter } from "react-router-dom";
+import { Routes } from "react-router-dom";
+import { Route } from "react-router-dom";
 import { useState } from "react";
 import Header from "./components/Header";
-import PostCard from "./components/PostCard";
-import ProductCard from "./components/ProductCard";
-import CartItem from "./components/CartItem";
-import Hero from "./components/Hero";
 import Footer from "./components/Footer";
+import HomePage from "./pages/HomePage";
+import ProductsPage from "./pages/ProductsPage"
+import CartPage from "./pages/CartPage"
 
 function App() {
 
@@ -32,91 +34,36 @@ function App() {
   const total = cart.reduce((sum, item) => sum + item.price, 0);
 
   return (
-    <div className="app">
-      <Header cartCount={cart.length} />
+    <BrowserRouter>
+      <div className="app">
+        <Header cartCount={cart.length} />
 
-      <main className="main-content">
+        <main className="main-content">
+          <Routes>
 
-        <Hero 
-          title="Welcome to dinoTech"
-          subtitle="Future-Ready Technology Store"
-          ctaText="Shop Now"
-        />
+            {/* HOME PAGE */}
+            <Route path="/" element={<HomePage />} />
 
-        {/* PRODUCTS SECTION */}
-        <h2>Shop Products</h2>
-
-        <div className="product-grid">
-          {products.map(product => (
-            <ProductCard 
-              key={product.id}
-              product={product}
-              onAddToCart={addToCart}
+            {/* PRODUCTS PAGE */}
+            <Route 
+            path="/products" 
+            element={<ProductsPage products={products} addToCart={addToCart} />} 
             />
-          ))}
-        </div>
 
-        {/* CART SECTION */}
-        <h2>Your Cart</h2>
-
-        <div className="cart-list">
-          {cart.length === 0 && <p>Your cart is empty</p>}
-
-          {cart.map(item => (
-            <CartItem 
-              key={item.id}
-              item={item}
-              onRemove={removeFromCart}
+            {/* CART PAGE */}
+            <Route 
+            path="/cart" 
+            element={<CartPage cart={cart} removeFromCart={removeFromCart} total={total} />} 
             />
-          ))}
-        </div>
 
-        <h3>Total: ${total.toFixed(2)}</h3>
+          </Routes>
+        </main>
 
-        {/* FEED SECTION */}
-        <h2>Your Feed</h2>
-
-        <PostCard 
-          username="TechGuru42"
-          avatar="https://placehold.co/40x40/FF6B6B/ffffff?text=TG42"
-          content="Finally understood props in React. It's like function arguments!"
-          timestamp="5 minutes ago"
-          likes={5}
-          comments={3}
-          shares={1}
-        />
-
-        <PostCard 
-          username="CodeNinja"
-          avatar="https://placehold.co/40x40/4ECDC4/ffffff?text=CN"
-          content="Building a social media clone to learn React. Best way to learn! 💪"
-          timestamp="20 minutes ago"
-          likes={22}
-          comments={5}
-          shares={2}
-        />
-
-        <PostCard 
-          username="DevLife"
-          avatar="https://placehold.co/40x40/95E77E/ffffff?text=Dev"
-          content="React components + props = unlimited possibilities 🚀"
-          timestamp="59 minutes ago"
-          likes={51}
-          comments={6}
-          shares={4}
-        />
-
-        <Footer 
-          storeName="DinoTech"
-          description="Your trusted store for next-generation technology."
-          email="support@dinotech.com"
-          phone="(111) 123-4567"
-          address="123 Four St, Dino City"
-        />
-
-      </main>
-    </div>
+        <Footer />
+      </div>
+    </BrowserRouter>
   );
+
 }
 
 export default App;

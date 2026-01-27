@@ -1,4 +1,5 @@
 import './Header.css';
+import { Link } from "react-router-dom";
 
 function Header({ cartCount }) {
   return (
@@ -6,10 +7,10 @@ function Header({ cartCount }) {
       <h1 className="logo">dinoTech</h1>
 
       <nav className="nav-menu">
-        <a href="#" className="nav-link">Home</a>
-        <a href="#" className="nav-link">Explore</a>
-        <a href="#" className="nav-link">Messages</a>
-        <a href="#" className="nav-link">Profile</a>
+        <Link to="/" className="nav-link">Home</Link>
+        <Link to="/products" className="nav-link">Shop</Link>
+        <Link to="/cart" className="nav-link">Cart</Link>
+        <Link to="/profile" className="nav-link">Profile</Link>
       </nav>
 
       <div className="header-actions">
