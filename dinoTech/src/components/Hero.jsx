@@ -1,3 +1,4 @@
+//Hero.jsx
 import "./Hero.css";
 
 function Hero(props) {
@@ -12,7 +13,9 @@ function Hero(props) {
       <div className="hero-text">
         <h1>{props.title}</h1>
         <p>{props.subtitle}</p>
-        <button className="hero-btn">{props.ctaText}</button>
+        <button onClick={props.onCtaClick}>
+          {props.ctaText}
+        </button>
       </div>
     </section>
   );

@@ -1,3 +1,4 @@
+//CartPage.jsx
 import CartItem from "../components/CartItem";
 
 function CartPage({ cart, removeFromCart, total }) {
@@ -9,9 +10,9 @@ function CartPage({ cart, removeFromCart, total }) {
         {cart.length === 0 ? (
           <p>Your cart is empty</p>
         ) : (
-          cart.map(item => (
+          cart.map((item,index) => (
             <CartItem 
-              key={item.id}
+              key={`${item.id}-${index}`}
               item={item}
               onRemove={removeFromCart}
             />

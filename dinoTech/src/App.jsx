@@ -24,11 +24,18 @@ function App() {
 
   function addToCart(product) {
     console.log("Added to cart:", product);
-    setCart([...cart, product]);
+    setCart(prevCart => [...prevCart, product]);
   }
 
   function removeFromCart(id) {
-    setCart(cart.filter(item => item.id !== id));
+    setCart(prevCart => {
+      const index = prevCart.findIndex(item => item.id === id);
+      if (index === -1) return prevCart;
+
+      const newCart = [...prevCart];
+      newCart.splice(index, 1);
+      return newCart;
+    });
   }
 
   const total = cart.reduce((sum, item) => sum + item.price, 0);
